@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Financial | Risk Assessment</title>
+    <style>
+        :root {
+            --brand-primary: #4f46e5;
+            --brand-hover: #4338ca;
+            --surface-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-heading: #0f172a;
+            --text-body: #475569;
+            --text-muted: #94a3b8;
+            --border-color: #cbd5e1;
+            --focus-ring: rgba(79, 70, 229, 0.2);
+            --success-bg: #ecfdf5;
+            --success-text: #059669;
+            --success-border: #a7f3d0;
+            --danger-bg: #fef2f2;
+            --danger-text: #dc2626;
+            --danger-border: #fecaca;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--surface-bg);
+            color: var(--text-body);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 1rem;
+            background-image: radial-gradient(circle at top right, #e0e7ff 0%, transparent 40%),
+                              radial-gradient(circle at bottom left, #f1f5f9 0%, transparent 40%);
+        }
+
+        .dashboard-container {
+            background: var(--card-bg);
+            max-width: 900px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05), 0 10px 20px -5px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dashboard-header {
+            background-color: #ffffff;
+            padding: 2.5rem 3rem 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: center;
+        }
+
+        .dashboard-header h1 {
+            color: var(--text-heading);
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        form {
+            padding: 2rem 3rem 3rem;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-icon {
+            background: #e0e7ff;
+            color: var(--brand-primary);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            color: var(--text-heading);
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-heading);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            color: var(--text-heading);
+            background-color: #ffffff;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            appearance: none;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2rem;
+            padding-right: 2.5rem;
+        }
+
+        input:hover, select:hover {
+            border-color: #94a3b8;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 4px var(--focus-ring);
+        }
+
+        input[readonly] {
+            background-color: #f8fafc;
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .help-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Submit Button & Spinner */
+        .submit-area {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 2.5rem;
+        }
+
+        button {
+            background-color: var(--brand-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.2s ease;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2), 0 2px 4px -1px rgba(79, 70, 229, 0.1);
+        }
+
+        button:hover {
+            background-color: var(--brand-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 8px -1px rgba(79, 70, 229, 0.3), 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: none;
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        button.is-loading .spinner {
+            display: inline-block;
+        }
+        
+        button.is-loading .btn-text {
+            display: none;
+        }
+
+        button.is-loading::after {
+            content: 'Processing Data...';
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Results Box */
+        .result-container {
+            margin-top: 1.5rem;
+            width: 100%;
+            max-width: 600px;
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: opacity 0.3s ease;
+        }
+
+        .result-approved {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid var(--success-border);
+        }
+
+        .result-rejected {
+            background-color: var(--danger-bg);
+            color: var(--danger-text);
+            border: 1px solid var(--danger-border);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            form { padding: 1.5rem; }
+            .dashboard-header { padding: 1.5rem; }
+            .dashboard-header h1 { font-size: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>Nexus Financial Analytics</h1>
+        <p>Intelligent Loan Risk Assessment Dashboard</p>
+    </div>
+
+    <form id="predictionForm" action="/predict" method="POST">
+        
+        <div class="form-section">
+            <div class="section-header">
+                <div class="section-icon">1</div>
+                <h2 class="section-title">Applicant Demographics</h2>
+            </div>
+            <div class="grid">
+                <div class="input-group">
+                    <label for="person_age">Age</label>
+                    <input type="number" id="person_age" name="person_age" min="18" max="100" placeholder="e.g. 32" required>
+                </div>
+                <div class="input-group">
+                    <label for="person_gender">Gender</label>
+                    <select id="person_gender" name="person_gender" required>
+                        <option value="" disabled selected>Select option</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="person_education">Education Level</label>
+                    <select id="person_education" name="person_education" required>
+                        <option value="" disabled selected>Select level</option>
+                        <option value="High School">High School</option>
+                        <option value="Associate">Associate</option>
+                        <option value="Bachelor">Bachelor</option>
+                        <option value="Master">Master</option>
+                        <option value="Doctorate">Doctorate</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="person_emp_exp">Employment Experience</label>
+                    <input type="number" id="person_emp_exp" name="person_emp_exp" min="0" max="60" placeholder="Years (e.g. 5)" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="section-header">
+                <div class="section-icon">2</div>
+                <h2 class="section-title">Financial Profile</h2>
+            </div>
+            <div class="grid">
+                <div class="input-group">
+                    <label for="person_income">Annual Income ($)</label>
+                    <input type="number" id="person_income" name="person_income" min="1000" placeholder="e.g. 75000" required>
+                </div>
+                <div class="input-group">
+                    <label for="person_home_ownership">Home Ownership</label>
+                    <select id="person_home_ownership" name="person_home_ownership" required>
+                        <option value="" disabled selected>Select status</option>
+                        <option value="RENT">Rent</option>
+                        <option value="MORTGAGE">Mortgage</option>
+                        <option value="OWN">Own</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="credit_score">FICO Credit Score</label>
+                    <input type="number" id="credit_score" name="credit_score" min="300" max="850" placeholder="e.g. 720" required>
+                </div>
+                <div class="input-group">
+                    <label for="cb_person_cred_hist_length">Credit History Length</label>
+                    <input type="number" id="cb_person_cred_hist_length" name="cb_person_cred_hist_length" min="0" placeholder="Years (e.g. 8)" required>
+                </div>
+                <div class="input-group" style="grid-column: 1 / -1;">
+                    <label for="previous_loan_defaults_on_file">Prior Defaults on File?</label>
+                    <select id="previous_loan_defaults_on_file" name="previous_loan_defaults_on_file" required>
+                        <option value="" disabled selected>Select history</option>
+                        <option value="N">No - Clean Record</option>
+                        <option value="Y">Yes - Prior Defaults</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="section-header">
+                <div class="section-icon">3</div>
+                <h2 class="section-title">Loan Parameters</h2>
+            </div>
+            <div class="grid">
+                <div class="input-group">
+                    <label for="loan_amnt">Requested Amount ($)</label>
+                    <input type="number" id="loan_amnt" name="loan_amnt" min="500" placeholder="e.g. 25000" required>
+                </div>
+                <div class="input-group">
+                    <label for="loan_intent">Primary Intent</label>
+                    <select id="loan_intent" name="loan_intent" required>
+                        <option value="" disabled selected>Select purpose</option>
+                        <option value="PERSONAL">Personal</option>
+                        <option value="EDUCATION">Education</option>
+                        <option value="MEDICAL">Medical</option>
+                        <option value="VENTURE">Venture / Business</option>
+                        <option value="HOMEIMPROVEMENT">Home Improvement</option>
+                        <option value="DEBTCONSOLIDATION">Debt Consolidation</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="loan_int_rate">Interest Rate (%)</label>
+                    <input type="number" id="loan_int_rate" name="loan_int_rate" min="0.1" max="40" step="0.01" placeholder="e.g. 10.5" required>
+                </div>
+                <div class="input-group">
+                    <label for="loan_percent_income">Debt-to-Income Ratio</label>
+                    <input type="number" id="loan_percent_income" name="loan_percent_income" min="0" max="1" step="0.01" placeholder="Auto-calculated" required readonly tabindex="-1">
+                    <div class="help-text">Calculated automatically from Income and Loan Amount</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="submit-area">
+            <button type="submit" id="submitBtn">
+                <span class="spinner"></span>
+                <span class="btn-text">Run ML Evaluation</span>
+            </button>
+
+            {% if prediction_text %}
+                <div class="result-container {% if 'Approved' in prediction_text %}result-approved{% else %}result-rejected{% endif %}" id="resultBox">
+                    {% if 'Approved' in prediction_text %}
+                        <svg style="width:24px; height:24px; vertical-align:middle; margin-right:8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    {% else %}
+                        <svg style="width:24px; height:24px; vertical-align:middle; margin-right:8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    {% endif %}
+                    {{ prediction_text }}
+                </div>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<script>
+    // 1. Auto-Calculate Loan to Income Ratio
+    const incomeInput = document.getElementById('person_income');
+    const loanInput = document.getElementById('loan_amnt');
+    const percentInput = document.getElementById('loan_percent_income');
+
+    function calculateRatio() {
+        const income = parseFloat(incomeInput.value);
+        const loan = parseFloat(loanInput.value);
+
+        if (income > 0 && loan >= 0) {
+            let ratio = (loan / income).toFixed(2);
+            // Cap at 1.0 (100%) to match your model's expected 0.0 - 1.0 range
+            if (ratio > 1) ratio = 1.00;
+            percentInput.value = ratio;
+        } else {
+            percentInput.value = '';
+        }
+    }
+
+    incomeInput.addEventListener('input', calculateRatio);
+    loanInput.addEventListener('input', calculateRatio);
+
+    // 2. Interactive Button Loading State
+    const form = document.getElementById('predictionForm');
+    const btn = document.getElementById('submitBtn');
+    const resultBox = document.getElementById('resultBox');
+
+    form.addEventListener('submit', function() {
+        // Change button to loading state
+        btn.classList.add('is-loading');
+        btn.style.pointerEvents = 'none'; // Prevent double-clicks
+    });
+
+    // 3. Fade out old results when the user starts typing new data
+    const allInputs = document.querySelectorAll('input, select');
+    allInputs.forEach(input => {
+        input.addEventListener('input', () => {
+            if (resultBox) {
+                resultBox.style.opacity = '0.4'; // Softly fade it to indicate data is stale
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
